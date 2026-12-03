@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="theme-color" content="#050505"><title>圣诞树 v17.6.5 · Grand Luxury Tree</title>
+<style>html,body{margin:0;height:100%;background:#050505;overflow:hidden}#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#e6c27a;font:13px/1.8 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.3em}#boot .ring{width:44px;height:44px;border:2px solid rgba(230,194,122,.18);border-top-color:#e6c27a;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+</head><body><div id="boot"><div class="ring"></div><div>LOADING</div></div>
+<script type="module">
+try{
+  const parts = await Promise.all([1,2,3,4].map(i => fetch('part'+i+'.b64', {cache:'force-cache'}).then(r => r.text())));
+  const b64 = parts.join('').replace(/\s+/g, '');
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const html = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  location.replace(URL.createObjectURL(new Blob([html], {type:'text/html'})));
+}catch(e){
+  document.getElementById('boot').textContent = '加载失败：' + e.message;
+}
+</script></body></html>
